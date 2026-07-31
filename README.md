@@ -1,4 +1,4 @@
-# AI Cocktail Machine
+# Cocktail Machine
 
 An automated cocktail dispenser powered by an ESP32-S3, up to eight peristaltic pumps, and a Groq AI backend. Users connect to the machine via a self-hosted web interface, input available ingredients, and receive AI-generated cocktail suggestions tailored to exactly what they have on hand. Selections are confirmed via onboard buttons and dispensed automatically with real-time LCD feedback and glass-type imagery loaded from SD card.
 
@@ -28,7 +28,7 @@ The main carrier board hosts the ESP32-S3 WROOM module in the center, with four 
 
 ### TB6612FNG Motor Driver Sub-Board
 
-A compact self-contained dual H-bridge driver board. Each board drives two peristaltic pumps and includes local decoupling capacitors, a power indicator LED, and pin socket connectors for motor outputs, control inputs, and power. Boards are panelized for cost-effective fabrication at JLCPCB.
+A compact self-contained dual H-bridge driver board. Each board drives two peristaltic pumps and includes local decoupling capacitors, a power indicator LED, and pin socket connectors for motor outputs, control inputs, and power.
 
 ![TB6612FNG Motor Driver — PCB Render](PCB/TB6612FNG.png)
 
@@ -59,7 +59,7 @@ Drink in glass
 ## Features
 
 - **AI-generated cocktail suggestions** — powered by Groq's Llama 3.3 70B model, running on custom LPU hardware for near-instant inference
-- **Up to 15 cocktail suggestions** per query, strictly based on available ingredients
+- **Up to 20 cocktail suggestions** per query, strictly based on available ingredients
 - **Strict recipe accuracy** — AI cross-references authoritative recipes and never silently drops required ingredients
 - **Mocktail support** — suggests adapted recipes when exactly one ingredient is missing, with a clear substitution note
 - **Proportional volume scaling** — user can adjust total cocktail volume and all ingredient ratios scale automatically
