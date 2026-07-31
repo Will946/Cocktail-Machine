@@ -1,4 +1,4 @@
-# AI Cocktail Machine
+# Cocktail Machine
 
 An automated cocktail dispenser powered by an ESP32-S3, up to eight peristaltic pumps, and a Groq AI backend. Users connect to the machine via a self-hosted web interface, input available ingredients, and receive AI-generated cocktail suggestions tailored to exactly what they have on hand. Selections are confirmed via onboard buttons and dispensed automatically with real-time LCD feedback and glass-type imagery loaded from SD card.
 
@@ -51,8 +51,6 @@ The main carrier board hosts the ESP32-S3 WROOM module in the center, with four 
 A compact self-contained dual H-bridge driver board. Each board drives two peristaltic pumps and includes local decoupling capacitors, a power indicator LED, and pin socket connectors for motor outputs, control inputs, and power. Boards are panelized for cost-effective fabrication at JLCPCB.
 
 ![TB6612FNG Motor Driver — PCB Render](PCB/TB6612FNG.png)
-
-![TB6612FNG Motor Driver — Schematic](PCB/TB6612FNG_Sch.png)
 
 **KiCad files:** `PCB/TB6612FNG.kicad_pcb`, `PCB/TB6612FNG.kicad_sch`, `PCB/TB6612FNG.kicad_pro`
 
@@ -113,7 +111,7 @@ Drink in glass
 ## Features
 
 - **AI-generated cocktail suggestions** — powered by Groq's Llama 3.3 70B model, running on custom LPU hardware for near-instant inference
-- **Up to 15 cocktail suggestions** per query, strictly based on available ingredients
+- **Up to 20 cocktail suggestions** per query, strictly based on available ingredients
 - **Strict recipe accuracy** — AI cross-references authoritative recipes and never silently drops required ingredients
 - **Mocktail support** — suggests adapted recipes when exactly one ingredient is missing, with a clear substitution note
 - **Proportional volume scaling** — user can adjust total cocktail volume and all ingredient ratios scale automatically
@@ -230,7 +228,7 @@ const char* password   = "YOUR_WIFI_PASSWORD";
 const char* groqApiKey = "YOUR_GROQ_API_KEY";
 ```
 
-Get a free Groq API key at [console.groq.com](https://console.groq.com) — no credit card required.
+Get a free Groq API key at [console.groq.com](https://console.groq.com)
 
 ### Flow Rate Calibration
 
@@ -264,16 +262,6 @@ Format as FAT32 (Mac: Disk Utility → MS-DOS FAT). Place in the root directory:
 | `mulemug.bmp` | Moscow Mule mug cocktails |
 
 All images must be exactly **320×240 pixels, 24-bit RGB BMP, uncompressed**.
-
-Convert with ImageMagick:
-```bash
-# Exact fit (may distort aspect ratio):
-magick input.jpg -resize 320x240! -type TrueColor output.bmp
-
-# Crop to fit (preserves aspect ratio):
-magick input.jpg -resize 320x240^ -gravity center -extent 320x240 -type TrueColor output.bmp
-```
-
 ---
 
 ## Operation Flow
@@ -282,7 +270,7 @@ magick input.jpg -resize 320x240^ -gravity center -extent 320x240 -type TrueColo
 2. **Press any button** — ESP32 connects to WiFi, LCD shows connecting → connected → IP address
 3. **Open browser** — on any device on the same WiFi network, navigate to the IP shown on LCD
 4. **Assign ingredients** — enter the ingredient in each pump (A–D) and any extras not in a pump (e.g. simple syrup, salt)
-5. **Get AI suggestions** — Groq returns up to 15 cocktail options with ingredients, amounts, glass type, serving style, and substitution notes
+5. **Get AI suggestions** — Groq returns up to 20 cocktail options with ingredients, amounts, glass type, serving style, and substitution notes
 6. **Select a cocktail** — tap a card in the browser; confirmation dialog shows full recipe
 7. **Pump confirmation screen** — LCD shows all four pump assignments; press any button to confirm
 8. **Ready screen** — glass BMP loads as background with cocktail details; press BTN2/BTN3 to dispense or BTN1 to cancel
