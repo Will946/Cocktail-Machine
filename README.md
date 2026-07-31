@@ -32,8 +32,6 @@ A compact self-contained dual H-bridge driver board. Each board drives two peris
 
 ![TB6612FNG Motor Driver — PCB Render](PCB/TB6612FNG.png)
 
-![TB6612FNG Motor Driver — Schematic](PCB/TB6612FNG_Sch.png)
-
 **KiCad files:** `PCB/TB6612FNG.kicad_pcb`, `PCB/TB6612FNG.kicad_sch`, `PCB/TB6612FNG.kicad_pro`
 
 ---
