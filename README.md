@@ -209,15 +209,6 @@ Format as FAT32 (Mac: Disk Utility → MS-DOS FAT). Place in the root directory:
 
 All images must be exactly **320×240 pixels, 24-bit RGB BMP, uncompressed**.
 
-Convert with ImageMagick:
-```bash
-# Exact fit (may distort aspect ratio):
-magick input.jpg -resize 320x240! -type TrueColor output.bmp
-
-# Crop to fit (preserves aspect ratio):
-magick input.jpg -resize 320x240^ -gravity center -extent 320x240 -type TrueColor output.bmp
-```
-
 ---
 
 ## Operation Flow
@@ -226,7 +217,7 @@ magick input.jpg -resize 320x240^ -gravity center -extent 320x240 -type TrueColo
 2. **Press any button** — ESP32 connects to WiFi, LCD shows connecting → connected → IP address
 3. **Open browser** — on any device on the same WiFi network, navigate to the IP shown on LCD
 4. **Assign ingredients** — enter the ingredient in each pump (A–D) and any extras not in a pump (e.g. simple syrup, salt)
-5. **Get AI suggestions** — Groq returns up to 15 cocktail options with ingredients, amounts, glass type, serving style, and substitution notes
+5. **Get AI suggestions** — Groq returns up to 20 cocktail options with ingredients, amounts, glass type, serving style, and substitution notes
 6. **Select a cocktail** — tap a card in the browser; confirmation dialog shows full recipe
 7. **Pump confirmation screen** — LCD shows all four pump assignments; press any button to confirm
 8. **Ready screen** — glass BMP loads as background with cocktail details; press BTN2/BTN3 to dispense or BTN1 to cancel
