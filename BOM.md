@@ -90,4 +90,3 @@ All buttons are wired normally open, one leg to GPIO and one leg to GND. Interna
 - Peristaltic pumps should be food-safe rated if dispensing consumable beverages.
 - Silicone tubing inner diameter must match the pump head bore exactly — a loose fit causes leakage, too tight won't seat properly.
 - The ESP32-S3's 3.3V output pin supplies VCC to both motor driver boards. Total logic draw is ~8mA across both boards — well within the onboard regulator's capacity.
-- Pump C has reversed motor polarity in firmware (`PUMP_C_IN1` and `PUMP_C_IN2` are swapped relative to A, B, D) — account for this when wiring or adjust in firmware if your physical pump orientation differs.
